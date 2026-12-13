@@ -1,0 +1,24 @@
+CREATE TABLE departamentos (
+    id_departamento INT PRIMARY KEY,
+    nome_departamento VARCHAR(100) NOT NULL,
+    orcamento_mensal DECIMAL(12, 2) NOT NULL
+);
+
+CREATE TABLE cargos (
+    id_cargo INT PRIMARY KEY,
+    titulo_cargo VARCHAR(100) NOT NULL,
+    salario_base DECIMAL(10, 2) NOT NULL
+);
+
+CREATE TABLE funcionarios (
+    id_funcionario INT PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    data_contratacao DATE NOT NULL,
+    salario_atual DECIMAL(10, 2) NOT NULL,
+    ativo BOOLEAN DEFAULT TRUE,
+    id_departamento INT,
+    id_cargo INT,
+    FOREIGN KEY (id_departamento) REFERENCES departamentos(id_departamento),
+    FOREIGN KEY (id_cargo) REFERENCES cargos(id_cargo)
+);
